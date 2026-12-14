@@ -1,0 +1,39 @@
+# Navbar
+Beranda
+Layanan
+- Domain Name :
+  -> Domain Reguler
+  -> Domain Premium
+- Web Hosting
+  -> cPanel
+  -> DirectAdmin
+- Reseller
+  -> cPanel
+  -> DirectAdmin
+- VPS
+- Colocation
+- Email Hosting
+- Web Development
+Promo
+- Promo Launching .AI.ID
+- Promo UMKM Naik Kelas!
+Control Panel
+- cPanel
+- DirectAdmin
+Aturan
+- Syarat dan Ketentuan
+- Regulasi
+Bantuan
+- Registrasi dan Pembayaran
+- Tutorial
+Ihwal
+Kontak
+
+
+# Footer
+[Gambar dev/mitra/akreditasi-logo.png]
+Copyright © 2016-2026 NamaHosting - PT. Melvar Lintas Registrar. All Rights Reserved.
+
+Paskal Hyper Square Blok C No. 39-40, Jl. H.O.S Tjokroaminoto No. 25-27 Bandung 40181
+
+
