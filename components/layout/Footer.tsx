@@ -12,15 +12,24 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand, Accreditation & Address */}
           <div className="lg:col-span-4 flex flex-col gap-5">
-            <Link href="/" className="inline-block w-fit">
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/" className="inline-block w-fit">
+                <Image
+                  src={SITE_CONFIG.logoLight}
+                  alt={`${SITE_CONFIG.brand} logo`}
+                  width={176}
+                  height={42}
+                  className="h-9 w-auto object-contain"
+                />
+              </Link>
               <Image
-                src={SITE_CONFIG.logoLight}
-                alt={`${SITE_CONFIG.brand} logo`}
-                width={176}
+                src={SITE_CONFIG.accreditationImage}
+                alt={SITE_CONFIG.accreditationAlt}
+                width={140}
                 height={42}
                 className="h-9 w-auto object-contain"
               />
-            </Link>
+            </div>
 
             <p className="text-sm leading-relaxed text-[#C9D4EE] max-w-sm">
               {SITE_CONFIG.tagline} Dikelola oleh{" "}
@@ -30,38 +39,50 @@ export function Footer() {
               dengan infrastruktur data center sendiri.
             </p>
 
-            {/* Accreditation Badge */}
-            <div className="inline-flex w-fit items-center gap-3 rounded-xl bg-white/95 px-3.5 py-2.5 shadow-sm">
-              <Image
-                src={SITE_CONFIG.accreditationImage}
-                alt={SITE_CONFIG.accreditationAlt}
-                width={160}
-                height={48}
-                className="h-10 w-auto object-contain"
-              />
-            </div>
-
             <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#9FB0D3] max-w-sm">
               <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B70]" />
               <span>{SITE_CONFIG.address}</span>
             </div>
           </div>
 
-          {/* Navigation Columns */}
-          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          {/* Navigation Columns (Bantuan & Aturan) */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="flex flex-col gap-3">
-                <h3 className="text-sm font-bold tracking-wide text-white uppercase">
+                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-white">
                   {col.title}
                 </h3>
-                <ul className="flex flex-col gap-2 text-sm">
+                <ul className="flex flex-col gap-2.5 text-sm">
                   {col.links.map((link) => {
-                    const isExternal = link.href.startsWith("http");
+                    if (link.children && link.children.length > 0) {
+                      return (
+                        <li key={link.label} className="flex flex-col gap-1.5">
+                          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#C9D4EE]">
+                            {link.label}
+                          </span>
+                          <ul className="flex flex-col gap-1.5 pl-3 border-l border-white/15">
+                            {link.children.map((child) => (
+                              <li key={child.href}>
+                                <Link
+                                  href={child.href}
+                                  className="text-[#9FB0D3] hover:text-white transition-colors"
+                                >
+                                  {child.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      );
+                    }
+
+                    const href = link.href ?? "#";
+                    const isExternal = href.startsWith("http");
                     return (
                       <li key={link.label}>
                         {isExternal ? (
                           <a
-                            href={link.href}
+                            href={href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[#9FB0D3] hover:text-white transition-colors"
@@ -70,7 +91,7 @@ export function Footer() {
                           </a>
                         ) : (
                           <Link
-                            href={link.href}
+                            href={href}
                             className="text-[#9FB0D3] hover:text-white transition-colors"
                           >
                             {link.label}
@@ -84,15 +105,12 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Contact & Support Box */}
-          <div className="lg:col-span-3 flex flex-col gap-4">
-            <h3 className="text-sm font-bold tracking-wide text-white uppercase">
+          {/* Contact & Support */}
+          <div className="lg:col-span-4 flex flex-col gap-3">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-white">
               Hubungi Kami
             </h3>
-            <div className="rounded-2xl border border-white/10 bg-[#1A2F4F]/70 p-5 flex flex-col gap-3.5 text-sm">
-              <p className="text-xs font-medium text-[#C9D4EE]">
-                Butuh Bantuan? Tim teknis kami siap membantu 24×7.
-              </p>
+            <div className="flex flex-col gap-3 text-sm">
 
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
@@ -112,7 +130,7 @@ export function Footer() {
                 <span>WA: {SITE_CONFIG.contact.whatsappDisplay}</span>
               </a>
 
-              <div className="border-t border-white/10 pt-3 flex flex-col gap-1 text-xs text-[#C9D4EE]">
+              <div className="border-t border-white/10 pt-3 flex flex-col gap-1 font-mono text-xs tabular-nums text-[#C9D4EE]">
                 {SITE_CONFIG.contact.phones.map((phone) => (
                   <span key={phone}>{phone}</span>
                 ))}
@@ -124,23 +142,8 @@ export function Footer() {
 
       {/* Bottom Copyright Bar */}
       <div className="border-t border-white/10 bg-[#101D32]">
-        <Container className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8FA2C7]">
-          <p className="text-center sm:text-left">{SITE_CONFIG.copyright}</p>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/aturan/syarat-dan-ketentuan"
-              className="hover:text-white transition-colors"
-            >
-              Syarat &amp; Ketentuan
-            </Link>
-            <span aria-hidden="true">·</span>
-            <Link
-              href="/aturan/regulasi"
-              className="hover:text-white transition-colors"
-            >
-              Regulasi
-            </Link>
-          </div>
+        <Container className="py-5 flex items-center justify-center text-xs text-[#8FA2C7]">
+          <p className="text-center">{SITE_CONFIG.copyright}</p>
         </Container>
       </div>
     </footer>

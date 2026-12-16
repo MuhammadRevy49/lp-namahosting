@@ -5,7 +5,7 @@ export interface NavSubItem {
 
 export interface NavDropdownItem {
   label: string;
-  href: string;
+  href?: string;
   description?: string;
   children?: NavSubItem[];
 }
@@ -27,7 +27,6 @@ export const NAVBAR_ITEMS: NavItem[] = [
     items: [
       {
         label: "Domain Name",
-        href: "/layanan/domain",
         description: "Registrasi domain reguler & premium",
         children: [
           { label: "Domain Reguler", href: "/layanan/domain/reguler" },
@@ -36,7 +35,6 @@ export const NAVBAR_ITEMS: NavItem[] = [
       },
       {
         label: "Web Hosting",
-        href: "/layanan/hosting",
         description: "Hosting cepat dengan cPanel atau DirectAdmin",
         children: [
           { label: "cPanel", href: "/layanan/hosting/cpanel" },
@@ -45,7 +43,6 @@ export const NAVBAR_ITEMS: NavItem[] = [
       },
       {
         label: "Reseller",
-        href: "/layanan/reseller",
         description: "Jual kembali hosting dengan merek sendiri",
         children: [
           { label: "cPanel", href: "/layanan/reseller/cpanel" },
@@ -135,51 +132,36 @@ export const NAVBAR_ITEMS: NavItem[] = [
     ],
   },
   {
-    label: "Ihwal",
-    href: "/ihwal",
-  },
-  {
     label: "Kontak",
     href: "/kontak",
   },
 ];
 
+export interface FooterLink {
+  label: string;
+  href?: string;
+  children?: { label: string; href: string }[];
+}
+
 export interface FooterColumn {
   title: string;
-  links: { label: string; href: string }[];
+  links: FooterLink[];
 }
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Layanan",
-    links: [
-      { label: "Domain Name", href: "/layanan/domain" },
-      { label: "Web Hosting", href: "/layanan/hosting" },
-      { label: "Reseller Hosting", href: "/layanan/reseller" },
-      { label: "VPS", href: "/layanan/vps" },
-      { label: "Colocation", href: "/layanan/colocation" },
-      { label: "Email Hosting", href: "/layanan/email-hosting" },
-      { label: "Web Development", href: "/layanan/web-development" },
-    ],
-  },
-  {
-    title: "Promo & Panel",
-    links: [
-      { label: "Promo Launching .AI.ID", href: "/promo/launching-ai-id" },
-      { label: "Promo UMKM Naik Kelas!", href: "/promo/umkm-naik-kelas" },
-      { label: "Control Panel cPanel", href: "https://namahosting.id/hosting-cpanel.php" },
-      { label: "Control Panel DirectAdmin", href: "https://namahosting.id/hosting-directadmin.php" },
-    ],
-  },
-  {
-    title: "Bantuan & Aturan",
+    title: "Bantuan",
     links: [
       { label: "Registrasi dan Pembayaran", href: "/bantuan/registrasi-dan-pembayaran" },
       { label: "Tutorial", href: "/bantuan/tutorial" },
+      { label: "Kontak", href: "/kontak" },
+    ],
+  },
+  {
+    title: "Aturan",
+    links: [
       { label: "Syarat dan Ketentuan", href: "/aturan/syarat-dan-ketentuan" },
       { label: "Regulasi", href: "/aturan/regulasi" },
-      { label: "Ihwal", href: "/ihwal" },
-      { label: "Kontak", href: "/kontak" },
     ],
   },
 ];

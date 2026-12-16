@@ -6,7 +6,7 @@ export function PromoSection() {
   return (
     <section id="promo" className="pb-20 lg:pb-24">
       <Container>
-        <h2 className="m-0 mb-8 text-3xl font-extrabold tracking-tight text-[#1E3452] md:text-[40px]">
+        <h2 className="m-0 mb-8 font-display text-3xl md:text-4xl font-medium leading-[1.15] tracking-[-0.025em] text-[#1E3452]">
           Promo terbaru
         </h2>
 
@@ -21,7 +21,7 @@ export function PromoSection() {
                 }`}
               >
                 <span
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold ${
+                  className={`rounded-full px-3.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em] ${
                     isRed
                       ? "bg-[#1E3452] text-white"
                       : "bg-[#D91F26] text-white"
@@ -30,12 +30,12 @@ export function PromoSection() {
                   {promo.badge}
                 </span>
 
-                <h3 className="m-0 text-2xl sm:text-[30px] font-extrabold leading-tight">
+                <h3 className="m-0 font-display text-xl md:text-2xl font-medium leading-[1.3] tracking-[-0.015em]">
                   {promo.title}
                 </h3>
 
                 <p
-                  className={`m-0 text-[15px] leading-[1.65] ${
+                  className={`m-0 max-w-2xl font-sans text-sm md:text-base font-normal leading-relaxed ${
                     isRed ? "text-[#FFE3E4]" : "text-[#C9D4EE]"
                   }`}
                 >

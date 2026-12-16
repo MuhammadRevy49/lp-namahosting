@@ -8,6 +8,38 @@ import { SITE_CONFIG } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
 
+function DropdownLink({
+  href,
+  label,
+  onClick,
+  className,
+}: {
+  href: string;
+  label: string;
+  onClick: () => void;
+  className: string;
+}) {
+  if (href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={className}
+      >
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} onClick={onClick} className={className}>
+      {label}
+    </Link>
+  );
+}
+
 function DesktopDropdown({
   item,
   isOpen,
@@ -17,14 +49,19 @@ function DesktopDropdown({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  if (!item.items || !isOpen) return null;
+  if (!item.items) return null;
 
   const hasNested = item.items.some((sub) => sub.children && sub.children.length > 0);
 
   return (
     <div
-      className={`absolute left-0 top-full pt-2 z-50 ${
+      aria-hidden={!isOpen}
+      className={`absolute left-0 top-full pt-2 z-50 transition-[opacity,visibility] duration-200 ease-out ${
         hasNested ? "w-[460px]" : "w-[260px]"
+      } ${
+        isOpen
+          ? "opacity-100 visible pointer-events-auto"
+          : "opacity-0 invisible pointer-events-none"
       }`}
     >
       <div className="rounded-2xl border border-[#E3E9F4] bg-white p-3 shadow-xl shadow-[#14243D]/10 text-[#1E3452]">
@@ -34,13 +71,18 @@ function DesktopDropdown({
               key={sub.label}
               className="rounded-xl p-2.5 transition-colors hover:bg-[#F5F8FD]"
             >
-              <Link
-                href={sub.href}
-                onClick={onClose}
-                className="block text-sm font-bold text-[#1E3452] hover:text-[#D91F26] transition-colors"
-              >
-                {sub.label}
-              </Link>
+              {sub.href ? (
+                <DropdownLink
+                  href={sub.href}
+                  label={sub.label}
+                  onClick={onClose}
+                  className="block text-sm font-semibold text-[#1E3452] hover:text-[#D91F26] transition-colors"
+                />
+              ) : (
+                <span className="block text-sm font-semibold text-[#1E3452]">
+                  {sub.label}
+                </span>
+              )}
               {sub.description && !sub.children && (
                 <p className="mt-0.5 text-xs leading-snug text-[#4A5B7F]">
                   {sub.description}
@@ -49,14 +91,13 @@ function DesktopDropdown({
               {sub.children && sub.children.length > 0 && (
                 <div className="mt-1.5 flex flex-col gap-1 border-l-2 border-[#E3E9F4] pl-2.5">
                   {sub.children.map((child) => (
-                    <Link
+                    <DropdownLink
                       key={child.label}
                       href={child.href}
+                      label={child.label}
                       onClick={onClose}
                       className="text-xs font-semibold text-[#4A5B7F] hover:text-[#D91F26] transition-colors py-0.5"
-                    >
-                      → {child.label}
-                    </Link>
+                    />
                   ))}
                 </div>
               )}
@@ -202,7 +243,7 @@ export function Navbar() {
               href="https://namahosting.id/hosting-directadmin.php"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center rounded-[10px] bg-[#D91F26] px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-[#D91F26]/25 transition-colors hover:bg-[#b8191f]"
+              className="hidden sm:inline-flex items-center justify-center rounded-[10px] bg-[#D91F26] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#D91F26]/25 transition-colors hover:bg-[#b8191f]"
             >
               Daftar Sekarang
             </a>
@@ -225,9 +266,16 @@ export function Navbar() {
       </Container>
 
       {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E3E9F4] bg-white text-[#1E3452] max-h-[calc(100vh-76px)] overflow-y-auto shadow-lg">
-          <Container className="py-4 flex flex-col gap-1">
+      <div
+        aria-hidden={!mobileOpen}
+        className={`lg:hidden grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out ${
+          mobileOpen
+            ? "grid-rows-[1fr] opacity-100 visible"
+            : "grid-rows-[0fr] opacity-0 invisible pointer-events-none"
+        }`}
+      >
+        <div className="overflow-hidden border-t border-[#E3E9F4] bg-white text-[#1E3452] shadow-lg">
+          <Container className="max-h-[calc(100vh-76px)] overflow-y-auto py-4 flex flex-col gap-1">
             {NAVBAR_ITEMS.map((item) => {
               const hasItems = Boolean(item.items?.length);
               const isExpanded = mobileExpanded === item.label;
@@ -238,7 +286,7 @@ export function Navbar() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-[#1E3452] hover:bg-[#F5F8FD]"
+                    className="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-[#1E3452] hover:bg-[#F5F8FD] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -249,50 +297,63 @@ export function Navbar() {
                 <div key={item.label} className="rounded-xl overflow-hidden">
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
                     onClick={() =>
                       setMobileExpanded((prev) =>
                         prev === item.label ? null : item.label
                       )
                     }
-                    className="flex w-full items-center justify-between px-3 py-2.5 text-[15px] font-semibold text-[#1E3452] hover:bg-[#F5F8FD] cursor-pointer"
+                    className="flex w-full items-center justify-between px-3 py-2.5 text-[15px] font-semibold text-[#1E3452] hover:bg-[#F5F8FD] transition-colors cursor-pointer"
                   >
                     <span>{item.label}</span>
                     <ChevronDownIcon
-                      className={`h-4 w-4 transition-transform ${
+                      className={`h-4 w-4 transition-transform duration-200 ${
                         isExpanded ? "rotate-180" : ""
                       }`}
                     />
                   </button>
 
-                  {isExpanded && item.items && (
-                    <div className="ml-3 mb-2 flex flex-col gap-1 border-l-2 border-[#E3E9F4] pl-3">
-                      {item.items.map((sub) => (
-                        <div key={sub.label} className="py-1">
-                          <Link
-                            href={sub.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block text-sm font-semibold text-[#33456B] hover:text-[#D91F26]"
-                          >
-                            {sub.label}
-                          </Link>
-                          {sub.children && (
-                            <div className="mt-1 ml-2 flex flex-col gap-1">
-                              {sub.children.map((child) => (
-                                <Link
-                                  key={child.label}
-                                  href={child.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  className="text-xs font-medium text-[#4A5B7F] hover:text-[#D91F26] py-0.5"
-                                >
-                                  → {child.label}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                      isExpanded
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="ml-3 mb-2 flex flex-col gap-1 border-l-2 border-[#E3E9F4] pl-3 pt-1">
+                        {item.items?.map((sub) => (
+                          <div key={sub.label} className="py-1">
+                            {sub.href ? (
+                              <DropdownLink
+                                href={sub.href}
+                                label={sub.label}
+                                onClick={() => setMobileOpen(false)}
+                                className="block text-sm font-medium text-[#33456B] hover:text-[#D91F26] transition-colors"
+                              />
+                            ) : (
+                              <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#7D8CA8]">
+                                {sub.label}
+                              </span>
+                            )}
+                            {sub.children && (
+                              <div className="mt-1 ml-2 flex flex-col gap-1">
+                                {sub.children.map((child) => (
+                                  <DropdownLink
+                                    key={child.label}
+                                    href={child.href}
+                                    label={child.label}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="text-xs font-medium text-[#4A5B7F] hover:text-[#D91F26] transition-colors py-0.5"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -302,14 +363,14 @@ export function Navbar() {
                 href="https://namahosting.id/hosting-directadmin.php"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center rounded-xl bg-[#D91F26] px-4 py-3 text-sm font-bold text-white hover:bg-[#b8191f]"
+                className="flex w-full items-center justify-center rounded-xl bg-[#D91F26] px-4 py-3 text-sm font-semibold text-white hover:bg-[#b8191f] transition-colors"
               >
                 Daftar Sekarang
               </a>
             </div>
           </Container>
         </div>
-      )}
+      </div>
     </header>
   );
 }

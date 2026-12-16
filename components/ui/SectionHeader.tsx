@@ -14,15 +14,15 @@ export function SectionHeader({
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
       {eyebrow && (
-        <span className="text-sm font-bold tracking-[1px] text-[#D91F26] uppercase">
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#D91F26]">
           {eyebrow}
         </span>
       )}
-      <h2 className="m-0 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#1E3452] md:text-[40px]">
+      <h2 className="m-0 font-display text-3xl md:text-4xl font-medium leading-[1.15] tracking-[-0.025em] text-[#1E3452]">
         {title}
       </h2>
       {description && (
-        <p className="m-0 text-[17px] leading-[1.7] text-[#4A5B7F]">
+        <p className="m-0 max-w-2xl font-sans text-sm md:text-base font-normal leading-relaxed text-[#4A5B7F]">
           {description}
         </p>
       )}

@@ -1,3 +1,8 @@
+export interface ServiceSubLink {
+  label: string;
+  href: string;
+}
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -7,6 +12,7 @@ export interface ServiceItem {
   priceSuffix?: string;
   ctaLabel: string;
   href: string;
+  subLinks?: ServiceSubLink[];
   icon: "server" | "globe" | "layers" | "users" | "mail" | "shield";
 }
 
@@ -30,7 +36,17 @@ export interface PartnerItem {
   logo: string;
 }
 
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** TODO: isi URL tujuan slide jika sudah tersedia */
+  href?: string;
+}
+
 export const HERO_DATA = {
+  srHeadline: "Namahosting.id — Domain dan Hosting untuk UMKM",
   badge: "Domain & hosting dari Bandung",
   headline: "Website Anda online, cepat dan tanpa drama.",
   subheadlinePrefix:
@@ -38,7 +54,47 @@ export const HERO_DATA = {
   subheadlineHighlight: "Rp100rb/tahun",
   domainPlaceholder: "Cari nama domain, contoh: tokobaju",
   domainExtensions: [".id", ".co.id", ".my.id", ".ai.id", ".com"],
+  allExtensions: [
+    ".id",
+    ".co.id",
+    ".my.id",
+    ".ai.id",
+    ".com",
+    ".net",
+    ".org",
+    ".web.id",
+    ".or.id",
+    ".sch.id",
+    ".ac.id",
+    ".biz.id",
+    ".ponpes.id",
+    ".info",
+    ".xyz",
+  ],
   extraExtensionBadge: "+20 ekstensi",
+  slides: [
+    {
+      src: "/images/hero/hero-slide-1-umkm-naik-kelas.png",
+      alt: "Saatnya UMKM Naik Kelas. Beli domain ekstensi apapun GRATIS hosting!",
+      width: 1920,
+      height: 615,
+      href: "", // TODO: tentukan URL tujuan slide 1
+    },
+    {
+      src: "/images/hero/hero-slide-2-update-harga-domain-id.png",
+      alt: "Update harga khusus domain .ID per 1 Desember 2026",
+      width: 1920,
+      height: 615,
+      href: "", // TODO: tentukan URL tujuan slide 2
+    },
+    {
+      src: "/images/hero/hero-slide-3-promo-launching-ai-id.png",
+      alt: "Promo launching domain AI.ID, Rp79.000 dari harga normal Rp100.000 (syarat dan ketentuan berlaku)",
+      width: 1920,
+      height: 615,
+      href: "", // TODO: tentukan URL tujuan slide 3
+    },
+  ] satisfies HeroSlide[],
   stats: {
     primary: {
       value: "99,99%",
@@ -61,7 +117,11 @@ export const SERVICES_DATA: ServiceItem[] = [
     price: "Rp100rb",
     priceSuffix: "/tahun",
     ctaLabel: "Lihat paket",
-    href: "https://namahosting.id/hosting-directadmin.php",
+    href: "/layanan/hosting/cpanel",
+    subLinks: [
+      { label: "Paket cPanel", href: "/layanan/hosting/cpanel" },
+      { label: "Paket DirectAdmin", href: "/layanan/hosting/directadmin" },
+    ],
     icon: "server",
   },
   {
@@ -74,6 +134,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     priceSuffix: "/tahun",
     ctaLabel: "Cek domain",
     href: "#cek-domain",
+    subLinks: [
+      { label: "Domain Reguler", href: "/layanan/domain/reguler" },
+      { label: "Domain Premium", href: "/layanan/domain/premium" },
+    ],
     icon: "globe",
   },
   {
@@ -96,7 +160,11 @@ export const SERVICES_DATA: ServiceItem[] = [
     price: "Rp150rb",
     priceSuffix: "/bulan",
     ctaLabel: "Lihat paket",
-    href: "/layanan/reseller",
+    href: "/layanan/reseller/cpanel",
+    subLinks: [
+      { label: "Reseller cPanel", href: "/layanan/reseller/cpanel" },
+      { label: "Reseller DirectAdmin", href: "/layanan/reseller/directadmin" },
+    ],
     icon: "users",
   },
   {
@@ -124,10 +192,10 @@ export const SERVICES_DATA: ServiceItem[] = [
 ];
 
 export const WHY_US_DATA = {
-  eyebrow: "KENAPA NAMAHOSTING",
-  title: "Infrastruktur sendiri, bukan sekadar menyewa",
+  eyebrow: "TENTANG KAMI",
+  title: "Kenapa memilih Namahosting.id?",
   description:
-    "Tempatkan website Anda di Namahosting.id. Server Anda berjalan di data center milik kami, dikelola tim yang sama yang membalas pertanyaan Anda lewat WhatsApp.",
+    "Dengan pengalaman lebih dari 30 tahun di industri internet sejak 1995, Namahosting.id menghadirkan layanan yang terus berevolusi untuk memastikan website dan aplikasi bisnis Anda berjalan optimal tanpa hambatan.",
   items: [
     {
       title: "Data center sendiri",

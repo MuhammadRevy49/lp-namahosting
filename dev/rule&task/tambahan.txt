@@ -1,0 +1,42 @@
+TAMBAHAN untuk update_herosection.md: gradasi putih di bagian bawah hero slider.
+
+TUJUAN
+Buat transisi dari banner gelap ke section putih di bawahnya terasa halus (tidak kaku), dengan gradasi memudar ke putih di bagian bawah hero.
+
+ATURAN
+- Kerjakan hanya bagian ini. Jangan ubah navbar, isi slide, atau fungsi form cek domain.
+- Pakai CSS yang sesuai dengan konvensi proyek (Tailwind/SCSS/CSS biasa). Jangan menambah library.
+- Kalau proyek sudah punya variabel warna untuk latar halaman, pakai itu. Kalau belum, pakai #FDFDFE.
+
+SPESIFIKASI
+1. Gradasi dibuat dengan pseudo-element `.hero::after` (atau elemen overlay setara) di dasar hero:
+   - posisi: absolute, left:0, right:0, bottom:0
+   - tinggi: clamp(90px, 10vw, 140px)
+   - pointer-events: none
+   - gradasi multi-stop (jangan dua warna saja, supaya tidak keruh dan tidak bergaris):
+     linear-gradient(to bottom,
+       rgba(253,253,254,0) 0%,
+       rgba(253,253,254,.35) 45%,
+       rgba(253,253,254,.85) 80%,
+       #FDFDFE 100%)
+   - warna akhir HARUS sama persis dengan warna latar halaman di bawah hero, supaya tidak muncul garis di sambungan.
+2. Gradasi tidak boleh menutupi teks banner. Di referensi 1366px, teks terbawah berakhir sekitar y≈390 dari tinggi hero ±517px, jadi tinggi gradasi tidak boleh lebih dari ±130px di ukuran itu. Cek di 1366, 1920, dan 1024px.
+3. Urutan lapisan (z-index) dari bawah ke atas: gambar slide → gradasi putih → titik indikator dan panah slider → kartu pencarian domain. Titik indikator slider harus tetap terlihat di atas gradasi, jadi geser posisinya ke atas kalau perlu (mis. bottom: calc(var(--hero-overlap) + 28px)).
+4. Kartu pencarian domain harus tetap terlihat "melayang" di atas latar putih:
+   - pertahankan border 1px #E4E8F2
+   - ganti bayangan jadi lebih lembut dan lebar: 0 20px 40px rgba(15,32,56,.12)
+5. Gradasi hanya untuk desktop dan tablet. Di layar ≤768px, kurangi tingginya menjadi sekitar 70px.
+6. Jangan membuat gradasi lewat file gambar. Cukup CSS.
+
+CATATAN
+Gambar banner sudah punya ruang kosong di bawah teks untuk gradasi ini, jadi tidak perlu mengubah gambar.
+
+VERIFIKASI
+- Tidak ada garis atau pita warna di sambungan hero ke section putih (zoom 200% untuk memeriksa).
+- Teks banner di semua slide tidak memudar atau tertutup.
+- Titik indikator slider tetap terlihat dan bisa diklik.
+- Kartu pencarian tetap terbaca jelas dan tidak menyatu dengan latar.
+- Tidak ada layout shift, dan tidak ada error di console.
+
+LAPORAN AKHIR
+Sebutkan file yang diubah, nilai tinggi gradasi yang dipakai, dan kalau ada yang menurutmu perlu disesuaikan.

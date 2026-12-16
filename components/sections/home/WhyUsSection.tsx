@@ -20,11 +20,11 @@ export function WhyUsSection() {
               <div key={item.title} className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-[#D91F26] shrink-0" />
-                  <h3 className="m-0 text-[18px] font-extrabold text-[#1E3452]">
+                  <h3 className="m-0 font-display text-xl md:text-2xl font-medium leading-[1.3] tracking-[-0.015em] text-[#1E3452]">
                     {item.title}
                   </h3>
                 </div>
-                <p className="m-0 pl-[18px] text-[15px] leading-[1.6] text-[#4A5B7F]">
+                <p className="m-0 max-w-2xl pl-[18px] font-sans text-sm md:text-base font-normal leading-relaxed text-[#4A5B7F]">
                   {item.description}
                 </p>
               </div>
