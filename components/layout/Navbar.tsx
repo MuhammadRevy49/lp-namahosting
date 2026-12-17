@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NAVBAR_ITEMS, type NavItem } from "@/data/navigation";
 import { SITE_CONFIG } from "@/data/site";
 import { Container } from "@/components/ui/Container";
@@ -145,7 +146,9 @@ export function Navbar() {
     };
   }, []);
 
-  const isSolid = scrolled || mobileOpen;
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isSolid = !isHome || scrolled || mobileOpen;
 
   return (
     <header

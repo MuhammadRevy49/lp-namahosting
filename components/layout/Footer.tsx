@@ -32,10 +32,8 @@ export function Footer() {
             </div>
 
             <p className="text-sm leading-relaxed text-[#C9D4EE] max-w-sm">
-              {SITE_CONFIG.tagline} Dikelola oleh{" "}
-              <span className="font-semibold text-white">
-                {SITE_CONFIG.company}
-              </span>{" "}
+              {SITE_CONFIG.tagline}. Dikelola oleh{" "}
+                {SITE_CONFIG.company} {" "}
               dengan infrastruktur data center sendiri.
             </p>
 

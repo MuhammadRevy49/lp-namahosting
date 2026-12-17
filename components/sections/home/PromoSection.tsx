@@ -45,7 +45,7 @@ export function PromoSection() {
                 <div className="mt-2">
                   <Button
                     href={promo.href}
-                    variant={isRed ? "white" : "primary"}
+                    variant={isRed ? "secondary" : "primary"}
                     size="md"
                   >
                     {promo.ctaLabel}

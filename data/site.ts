@@ -2,11 +2,11 @@ export const SITE_CONFIG = {
   brand: "NamaHosting",
   domain: "namahosting.id",
   company: "PT. Melvar Lintas Registrar",
-  tagline: "Layanan Domain & Web Hosting Terpercaya dari Bandung.",
+  tagline: "Layanan Web Hosting Murah dan Terpercaya",
   address:
     "Paskal Hyper Square Blok C No. 39-40, Jl. H.O.S Tjokroaminoto No. 25-27 Bandung 40181",
   copyright:
-    "Copyright © 2016-2026 NamaHosting - PT. Melvar Lintas Registrar. All Rights Reserved.",
+    "Copyright © 2026 NamaHosting - PT. Melvar Lintas Registrar. All Rights Reserved.",
   accreditationImage: "/images/mitra/akreditasi-logo.png",
   accreditationAlt: "Akreditasi Registrar PANDI - NamaHosting",
   logoLight: "/images/logo/logo-namahosting-dark.png",

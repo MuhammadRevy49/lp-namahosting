@@ -11,6 +11,7 @@ import {
 } from "react";
 import { HERO_DATA } from "@/data/home";
 import { SITE_CONFIG } from "@/data/site";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 
 export function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -273,7 +274,7 @@ export function HeroSection() {
 
       {/* Overlapping Domain Search Card */}
       <div
-        className="relative z-[5] mx-auto w-[calc(100%-24px)] sm:w-[min(704px,calc(100%-32px))] rounded-[24px] sm:rounded-[32px] border border-[#E4E8F2] bg-[#F5F7FC]/96 p-4 pb-[19px]"
+        className="relative z-[5] mx-auto w-[calc(100%-24px)] sm:w-[min(704px,calc(100%-32px))] rounded-[20px] border border-[#E4E8F2] bg-[#F5F7FC]/96 p-4 pb-[19px]"
         style={{ marginTop: "-49px" }}
       >
         <form
@@ -320,7 +321,7 @@ export function HeroSection() {
         </form>
 
         {/* Extension Chips */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+        <div className="mt-3.5 flex justify-center items-center gap-2">
           {HERO_DATA.domainExtensions.map((ext) => {
             const isSelected = extension === ext;
             return (
@@ -328,7 +329,7 @@ export function HeroSection() {
                 key={ext}
                 type="button"
                 onClick={() => handleSelectExtension(ext)}
-                className={`inline-flex h-[26px] items-center rounded-full px-[14px] font-mono text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91F26] ${
+                className={`inline-flex h-[26px] items-center rounded-full px-[14px] font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91F26] ${
                   isSelected
                     ? "bg-[#D91F26] text-white"
                     : "bg-[#2B4068] text-white hover:bg-[#223354]"
@@ -344,7 +345,7 @@ export function HeroSection() {
               type="button"
               aria-expanded={showMoreExtensions}
               onClick={() => setShowMoreExtensions((prev) => !prev)}
-              className="inline-flex h-[26px] items-center rounded-full bg-[#6F7E9C] px-[14px] font-mono text-xs font-semibold text-[#E6EAF4] transition-colors hover:bg-[#5E6D8B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B4068]"
+              className="inline-flex h-[26px] items-center rounded-full bg-[#6F7E9C] px-[14px] font-mono text-xs text-[#FFFFFF] transition-colors hover:bg-[#5E6D8B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B4068]"
             >
               {HERO_DATA.extraExtensionBadge}
             </button>
@@ -383,9 +384,9 @@ export function HeroSection() {
               href={SITE_CONFIG.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#D91F26] hover:text-[#b8191f] underline underline-offset-4"
+              className="font-semibold p-1 text-[#D91F26] hover:text-[#b8191f] flex items-center gap-1"
             >
-              Chat WhatsApp →
+              Chat WhatsApp <ArrowRightIcon/>
             </a>
           </div>
         )}
