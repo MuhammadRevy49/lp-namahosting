@@ -1,0 +1,61 @@
+Colocation Service
+Layanan sewa ruang server untuk menempatkan perangkat server anda di tempat yang aman dengan konektivitas yang handal, merupakan solusi lengkap bagi pengguna yang menginginkan kemudahan dan kenyamanan dalam manajemen perangkatnya sendiri tanpa terbebani pemeliharaan dan penyiapan infrastruktur yang rumit.
+
+
+
+Spesifikasi
+Fasilitas backup listrik tanpa jeda, didukung UPS dan Genset.
+Terkoneksi langsung ke Melsa ISP yang memiliki direct-link ke IIX (Indonesia Internet Exchange) dan OpenIX, serta beberapa gateway Internasional lainnya.
+Uptime network di atas 99%.
+Sewa per U sesuai spesifikasi dalam tabel dimensi di atas.
+Gigabit Ethernet Port (UTP).
+Sudah termasuk pendaftaran domain (.id atau gTLD) untuk satu tahun pertama.
+
+Fasilitas
+220 Volt AC dengan backup UPS dan Genset
+Air Conditioned: ruangan ber-AC 24 jam
+1 IP publik statik per server
+MRTG (Traffic Monitoring)
+Layanan Customer Service via WhatsApp.
+
+Cara registrasi
+Registrasi
+Silahkan mengunjungi alamat kantor kami di
+Paskal Hyper Square Blok C39-41
+Jl. H. O. S. Tjokroaminoto No. 25 - 27 Bandung
+Pastikan nama domain anda sudah tersedia dan siap untuk di registrasi ke webhosting
+Mengisi form registrasi dengan lengkap
+Pembayaran
+Melakukan pembayaran dengan cara Tunai, Kartu Kredit atau Kartu Debit. Harga yang tercantum di bawah ini sudah termasuk PPN.
+Aktivasi
+Aktivasi maksimal 1 x 24 jam, akan di konfirmasi melalui e-mail atau telepon.
+
+
+
+Harga Colocation
+Registrasi: Rp 1.110.000,-
+Dimensi	Kapasitas Listrik	Soket Listrik	Bulanan
+1 U	2 Ampere	2 Power Socket	Silahkan menghubungi  Customer Service Nama.
+7U (Shared)	4 Ampere	6 Power Socket	Silahkan menghubungi  Customer Service Nama.
+7U (Subrack)	4 Ampere	6 Power Socket	Silahkan menghubungi  Customer Service Nama.
+1 Rack (45U)	6 Ampere	12 Power Socket	Silahkan menghubungi  Customer Service Nama.
+
+
+Keterangan
+Saat pemasangan perangkat, tim teknis akan membantu.
+Bantuan System Administration hanya untuk konsultasi yang sifatnya terbatas.
+Keperluan IP tambahan pelanggan disesuaikan kebutuhan setelah disetujui pihak Namahosting dengan tambahan biaya.
+Dukungan teknis dan monitoring 24 jam x 7 hari untuk pengecekan fisik, MRTG dan helpdesk.
+Harga sewa colocation belum termasuk bandwidth.
+Tarikan kabel dari rak maksimal 2 kabel (ke rak lain atau ke rak meet-me)
+Tarikan kabel ke luar / kedalam ruangan colocation dikenakan biaya Rp 330.000,-/tahun per 2 core.
+
+
+
+Syarat dan Peraturan Berlangganan
+Jangka waktu instalasi maksimal 7 (tujuh) hari kerja, terhitung dari pengembalian Form Aplikasi.
+Tanggal sewa space rack adalah tanggal yang diajukan oleh Pelanggan dan disepakati oleh Namahosting.
+Jangka waktu berlangganan minimal 12 (dua belas) bulan terhitung sejak tanggal aktivasi sewa space rack.
+Jangka waktu berlangganan otomatis diperpanjang masa berlakunya untuk 12 bulan berikutnya dengan menggunakan harga bulanan yang sama, kecuali pelanggan menginginkan pengakhiran jangka waktu berlangganan dengan mengirimkan pemberitahuan tertulis paling lambat 90 hari kalender sebelum tanggal berakhirnya perjanjian.
+Pembayaran pertama dibayar dimuka setelah formulir aplikasi ditanda tangani (Pembayaran pertama termasuk biaya Registrasi dan biaya bulan pertama).
+Pembayaran iuran bulanan dapat dilakukan dengan metode pembayaran Tunai, Autodebit atau Transfer.

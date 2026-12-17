@@ -1,0 +1,158 @@
+Hosting cPanel
+
+Web hosting menggunakan cPanel sebagai control panel untuk mengelola website dengan mudah dan efisien.
+
+Cards :
+- Starter
+Rp 14.583
+per bulan
+(Rp 175.000 / tahun) 
+Kapasitas HD 1GB
+RAM 512MB
+Processor 0.5 Core
+Gratis Nama Domain(dicoret) -> ada arrow ke Bawah, kalo di klik:
+Setup Gratis
+Traffik Bulanan
+20GB
+Akses Cpanel
+FTP 1 Akun
+E-mail 5 Akun
+Mailing List E-mail
+Database
+1
+Sub Domain 1
+Park Domain 1
+Shell Access
+Webmail
+CGI
+PHP 7 & 8
+E-mail Filtering
+E-mail Forwarding
+Auto Responder
+File Manager
+Web Statistik
+Virus Scanner
+(Imunify 360)
+Cron
+AutoSSL
+Beli Sekarang (button)
+
+- Eco
+Rp 27.500rb
+per bulan
+(Rp 330.000 / tahun) 
+Kapasitas HD 2GB
+RAM 1GB
+Processor 1 Core
+Gratis Nama Domain -> arrow kebawah, kalo di klik :
+Setup Gratis
+Trafik Bulanan
+Unlimited
+Akses Cpanel
+FTP 5 Akun
+E-mail 30 Akun
+Mailing List 1
+Database
+5
+Sub Domain 5
+Park Domain 5
+Shell Access
+Webmail
+CGI
+PHP 7 & 8
+E-mail Filtering
+E-mail Forwarding
+Auto Responder
+File Manager
+Web Statistik
+Virus Scanner
+(Imunify 360)
+Cron
+AutoSSL
+Beli Sekarang (button)
+
+- Biz
+Rp 45.833rb
+per bulan
+(Rp 550.000 / tahun)
+Kapasitas HD 4GB
+RAM 2GB
+Processor 2 Core
+Gratis Nama Domain -> arrow ke Bawah, kali di klik muncul :
+Setup Gratis
+Trafik Bulanan
+Unlimited
+Akses Cpanel
+FTP 20 Akun
+E-mail 100 Akun
+Mailing List 5
+Database
+20
+Sub Domain 20
+Park Domain 20
+Shell Access (by request)
+Webmail
+CGI
+PHP 7 & 8
+E-mail Filtering
+E-mail Forwarding
+Auto Responder
+File Manager
+Web Statistik
+Virus Scanner
+(Imunify 360)
+Cron
+AutoSSL
+Beli Sekarang (button)
+
+- Pro
+Rp 73.333rb
+per bulan
+(Rp 880.000 / tahun) 
+Kapasitas HD 10GB
+RAM 4GB
+Processor 4 Core
+Gratis Nama Domain -> sampingnya ada arrow ke Bawah kalo di klik muncul daftar :
+Setup Gratis
+Traffik Bulanan
+Unlimited
+Akses Cpanel
+FTP Unlimited
+E-mail Unlimited
+Mailing List Unlimited
+Database
+Unlimited
+Sub Domain Unlimited
+Park Domain Unlimited
+Shell Access (by request)
+Webmail
+CGI
+PHP 7 & 8
+E-mail Filtering
+E-mail Forwarding
+Auto Responder
+File Manager
+Web Statistik
+Virus Scanner
+(Imunify 360)
+Cron
+AutoSSL
+Beli Sekarang (button)
+
+
+Kelebihannya?
+Mudah
+Kelola domain, email, file, database tanpa perlu keahlian teknis yang tinggi
+
+Keamanan Terjamin
+Data Anda terlindungi
+dengan anti virus
+
+Dukungan 24/7
+Tim kami siap membantu Anda kapan saja
+
+Kemudahan Instalasi
+Instalasi WordPress, Joomla dan Magento lebih cepat tanpa repot
+
+
+Cara Registrasi seperti sebelumnya yang ada di layanan domain

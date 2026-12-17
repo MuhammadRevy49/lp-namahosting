@@ -1,0 +1,54 @@
+Virtual Private Server (VPS)
+Virtual Private Server (VPS) memberikan solusi untuk kebutuhan akan web server yang lebih aman dan terdedikasi. Solusi murah dan mudah bagi pengguna untuk bisa memiliki data center pribadi tanpa harus memiliki perangkat server sendiri.
+
+Keunggulan
+- Server memiliki fasilitas backup UPS dan Genset
+- Uptime network dan server di atas 99%
+- Koneksi langsung ke IIX (Indonesia Internet Exchange) dan OpenIX
+- Dukungan teknis 24 x 7
+- 30 mins commited Pre-define respond time (sejak call/email pertama dikirim)
+- Gigabit Ethernet Port (UTP).
+- Under 2 hours Relation time update (depend on the case/trouble)
+
+Spesifikasi
+- 1 GB Memory
+- 30 GB SSD Storage
+- 1 Core CPU
+- 1 (satu) IP Publik
+- OS by request
+
+Fasilitas
+- Traffic Monitoring
+- FTP Account
+
+Cara registrasi
+Registrasi
+Silahkan mengunjungi alamat kantor kami di
+Paskal Hyper Square Blok C39-40
+Jl. H. O. S. Tjokroaminoto No. 25 - 27 Bandung
+Mengisi form registrasi dengan lengkap
+Pembayaran
+Melakukan pembayaran dengan cara Tunai, Kartu Kredit atau Kartu Debit. Harga yang tercantum di bawah ini sudah termasuk PPN.
+Aktivasi
+Aktivasi maksimal 1 x 24 jam, akan di konfirmasi melalui e-mail atau telepon.
+
+
+
+Harga VPS
+Jenis Biaya	Harga
+Registrasi	Rp 1.110.000,-
+Iuran Bulanan	Rp 471.750,-
+
+
+
+Syarat dan Peraturan Berlangganan
+Jangka waktu berlangganan minimal 12 (dua belas) bulan.
+Jangka waktu installasi maksimal 7 (tujuh) hari kerja, terhitung dari pengembalian Form Aplikasi.
+Pembayaran pertama harus dibayar dimuka setelah formulir aplikasi ditanda tangani (Pembayaran pertama ini termasuk biaya Registrasi dan biaya bulan pertama).
+Pembayaran iuran bulanan dapat dilakukan dengan metode pembayaran Tunai, Autodebit atau Transfer.
+
+
+
+
+
+

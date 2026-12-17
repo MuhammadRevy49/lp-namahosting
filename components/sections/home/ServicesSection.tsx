@@ -93,20 +93,6 @@ export function ServicesSection() {
                 {service.description}
               </p>
 
-              <div className="mt-auto pt-4">
-                <span className="block font-sans text-[13px] text-[#4A5B7F]">
-                  {service.priceLabel}
-                </span>
-                <div className="font-mono text-2xl font-medium tabular-nums tracking-tight text-[#1E3452]">
-                  {service.price}
-                  {service.priceSuffix && (
-                    <span className="text-sm font-normal text-[#4A5B7F]">
-                      {service.priceSuffix}
-                    </span>
-                  )}
-                </div>
-              </div>
-
               <div className="pt-2">
                 {service.subLinks && service.subLinks.length > 0 ? (
                   <div className="grid grid-cols-2 gap-2.5">
