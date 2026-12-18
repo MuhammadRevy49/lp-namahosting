@@ -375,6 +375,54 @@ export const HOSTING_CPANEL_DATA = {
   ] satisfies AdvantageCard[],
 };
 
+export const HOSTING_DIRECTADMIN_DATA = {
+  title: "Hosting DirectAdmin",
+  description:
+    "Web hosting menggunakan DirectAdmin sebagai control panel yang mudah digunakan tanpa perlu keahlian teknis.",
+  plans: [
+    {
+      id: "super-lite",
+      name: "Super Lite",
+      monthlyPrice: "Rp 9.250",
+      annualPrice: "(Rp 111.000 / tahun)",
+      highlights: ["Kapasitas HD 500MB", "RAM 512MB", "Processor 0.5 Core"],
+      freeDomain: false,
+      featured: true,
+      details: [
+        "Traffik Bulanan 20GB",
+        "Akses DirectAdmin",
+        "FTP 1 Akun",
+        "E-mail 5 Akun",
+        "Database 1",
+        "Sub Domain 1",
+        "Park Domain 1",
+        "E-mail Filtering",
+        "Auto Responder",
+        "File Manager",
+      ],
+    },
+  ] satisfies HostingPlan[],
+  advantages: [
+    {
+      title: "Biaya",
+      description: "Biaya Langganan Terjangkau",
+    },
+    {
+      title: "Dukungan Teknis",
+      description: "Dukungan teknis 24 jam selama 7 hari",
+    },
+    {
+      title: "Mudah",
+      description: "Tampilan sederhana & mudah dipahami",
+    },
+    {
+      title: "Komposisi Pas",
+      description:
+        "Cocok untuk pemula dengan kapasitas dan fasilitas yang pas",
+    },
+  ] satisfies AdvantageCard[],
+};
+
 export const RESELLER_CPANEL_DATA = {
   title: "Reseller Hosting cPanel",
   subtitle:

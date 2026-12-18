@@ -113,3 +113,96 @@ export const SYARAT_KETENTUAN_DATA = {
     },
   ] satisfies DomainLifecycleStage[],
 };
+
+export interface RegulasiDocument {
+  title: string;
+  isNew?: boolean;
+  pdfUrl?: string;
+}
+
+export interface RegulasiCategory {
+  id: string;
+  title: string;
+  documents: RegulasiDocument[];
+}
+
+export const REGULASI_DATA = {
+  title: "Regulasi",
+  description:
+    "Kumpulan dokumen kebijakan dan regulasi resmi pengelolaan nama domain yang dapat diunduh dalam format PDF.",
+  categories: [
+    {
+      id: "kebijakan-umum-nama-domain",
+      title: "Kebijakan Umum Nama Domain",
+      documents: [
+        { title: "Kebijakan Umum Nama Domain versi 6.0 (bilingual)", isNew: true },
+        { title: "Kebijakan Umum Nama Domain versi 5.2 (bilingual)" },
+        { title: "Kebijakan Umum Nama Domain versi 5.1 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-pendaftaran-nama-domain",
+      title: "Kebijakan Pendaftaran Nama Domain",
+      documents: [
+        { title: "Kebijakan Pendaftaran Nadom versi 8.0 (bilingual)", isNew: true },
+        { title: "Kebijakan Umum Nama Domain versi 7.0 (bilingual)" },
+        { title: "Kebijakan Pendaftaran Nadom versi 6.3 (bilingual)" },
+        { title: "Kebijakan Pendaftaran Nadom versi 6.2 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-kode-praktek",
+      title: "Kebijakan Kode Praktek",
+      documents: [
+        { title: "Kebijakan Kode Praktek versi 2.0 (bilingual)", isNew: true },
+        { title: "Kebijakan Kode Praktek versi 1.1 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-definisi-umum",
+      title: "Kebijakan Definisi Umum",
+      documents: [
+        { title: "Kebijakan Definisi Umum versi 3.1 (bilingual)", isNew: true },
+        { title: "Kebijakan Definisi Umum versi 3.0 (bilingual)" },
+        { title: "Kebijakan Definisi Umum versi 2.1 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-penyelesaian-perselisihan",
+      title: "Kebijakan Penyelesaian Perselisihan Nama Domain",
+      documents: [
+        {
+          title: "Kebijakan Penyelesaian Perselisihan Nama Domain versi 7.1 (bilingual)",
+          isNew: true,
+        },
+        { title: "Kebijakan Penyelesaian Perselisihan Nama Domain versi 7.0 (bilingual)" },
+        { title: "Kebijakan Penyelesaian Perselisihan Nama Domain versi 6.0 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-jaminan-registran",
+      title: "Kebijakan Jaminan Registran",
+      documents: [
+        { title: "Kebijakan Jaminan Registran versi 2.0 (bilingual)", isNew: true },
+        { title: "Kebijakan Jaminan Registran versi 1.1 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-perlindungan-data-pribadi",
+      title: "Kebijakan Perlindungan Data Pribadi",
+      documents: [
+        { title: "Kebijakan Perlindungan data Pribadi versi 2.0 (bilingual)", isNew: true },
+        { title: "Kebijakan Perlindungan data Pribadi versi 1.2 (bilingual)" },
+        { title: "Kebijakan Perlindungan data Pribadi versi 1.1 (bilingual)" },
+      ],
+    },
+    {
+      id: "kebijakan-penanganan-keluhan",
+      title: "Kebijakan Penanganan Keluhan",
+      documents: [
+        { title: "Kebijakan Penanganan Keluhan versi 2.0 (bilingual)", isNew: true },
+        { title: "Kebijakan Penanganan Keluhan versi 1.0 (bilingual)" },
+      ],
+    },
+  ] satisfies RegulasiCategory[],
+};
