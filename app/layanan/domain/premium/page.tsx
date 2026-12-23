@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
-import { ShoppingCartIcon } from "@/components/ui/Icons";
+import { HelpCircleIcon, ShoppingCartIcon } from "@/components/ui/Icons";
 import { ServicePageHeader } from "@/components/sections/services/ServicePageHeader";
 import { AdvantagesGrid } from "@/components/sections/services/AdvantagesGrid";
 import { DomainCheckerBox } from "@/components/sections/services/DomainCheckerBox";
@@ -145,9 +145,30 @@ export default function DomainPremiumPage() {
                   className="flex flex-col justify-between rounded-[20px] border border-[#E3E9F4] bg-white p-6 sm:p-7"
                 >
                   <div>
-                    <h3 className="m-0 font-display text-xl font-medium text-[#1E3452]">
-                      {card.title}
-                    </h3>
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="m-0 font-display text-xl font-medium text-[#1E3452]">
+                        {card.title}
+                      </h3>
+
+                      {card.infoTooltip && (
+                        <div className="group/tooltip relative shrink-0">
+                          <button
+                            type="button"
+                            aria-label={card.infoTooltip}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#4B5563] transition-colors hover:border-[#D91F26] hover:bg-[#FEF2F2] hover:text-[#D91F26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91F26] cursor-help"
+                          >
+                            <HelpCircleIcon className="h-4 w-4" />
+                          </button>
+
+                          <div
+                            role="tooltip"
+                            className="pointer-events-none absolute right-0 bottom-full mb-2 z-20 w-max max-w-[220px] rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] shadow-lg opacity-0 invisible transition-all duration-150 group-hover/tooltip:opacity-100 group-hover/tooltip:visible group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:visible"
+                          >
+                            {card.infoTooltip}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                     <div className="mt-4 font-display text-3xl font-semibold text-[#1E3452]">
                       {card.price}
                     </div>

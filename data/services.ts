@@ -1,3 +1,22 @@
+export interface DomainDocumentGroup {
+  heading?: string;
+  items: string[];
+}
+
+export interface DomainFeeInfo {
+  registrasi: string;
+  tahunan: string;
+  transfer: string;
+  restore: string;
+}
+
+export interface DomainDetailInfo {
+  title: string;
+  keterangan: string[];
+  dokumen: DomainDocumentGroup[];
+  biaya?: DomainFeeInfo;
+}
+
 export interface DomainPriceCard {
   extension: string;
   badge?: string;
@@ -5,6 +24,7 @@ export interface DomainPriceCard {
   price: string;
   period: string;
   example: string;
+  detail: DomainDetailInfo;
 }
 
 export interface PremiumDomainItem {
@@ -83,6 +103,20 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 87.690",
       period: "tahun pertama",
       example: "Contoh abcdefg.ai.id",
+      detail: {
+        title: "Domain .ai.id",
+        keterangan: [
+          "Diperuntukkan bagi Start Up, Developer, Saas, AI Creator.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [{ items: ["Tidak Ada"] }],
+        biaya: {
+          registrasi: "Rp 111,000",
+          tahunan: "Rp 111,000",
+          transfer: "Rp 111,000",
+          restore: "Rp 444,000",
+        },
+      },
     },
     {
       extension: ".biz.id",
@@ -90,6 +124,20 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 65.000",
       period: "per tahun",
       example: "Contoh abcdefg.biz.id",
+      detail: {
+        title: "Domain .biz.id",
+        keterangan: [
+          "Diperuntukkan bagi Orang, perseorangan, baik warga negara Indonesia, warga negara asing, maupun badan hukum. Apabila Pendaftar adalah Instansi Penyelenggara Negara, maka pendaftaran Nama Domain mengikuti Ketetapan Menteri yang membidangi Komunikasi dan Informatika.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [{ items: ["Tidak Ada"] }],
+        biaya: {
+          registrasi: "Rp 65,000",
+          tahunan: "Rp 65,000",
+          transfer: "Rp 65,000",
+          restore: "Rp 260,000",
+        },
+      },
     },
     {
       extension: ".co.id",
@@ -97,6 +145,28 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 270.000",
       period: "per tahun",
       example: "Contoh abcdefg.co.id",
+      detail: {
+        title: "Domain .co.id",
+        keterangan: [
+          "DNS untuk perusahaan (dengan status hukum yang jelas).",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [
+          {
+            items: [
+              "NIB",
+              "KTP-el/Paspor/e.ID/Identitas lain yang sah",
+              "Sertifikat merek/Surat Kuasa dari pemegang merek (bila pendaftaran domain name terkait merek tertentu)",
+            ],
+          },
+        ],
+        biaya: {
+          registrasi: "Rp 270,000",
+          tahunan: "Rp 270,000",
+          transfer: "Rp 270,000",
+          restore: "Rp 1,080,000",
+        },
+      },
     },
     {
       extension: ".id",
@@ -104,6 +174,20 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 220.000",
       period: "per tahun",
       example: "Contoh abcdefg.id",
+      detail: {
+        title: "Domain .id",
+        keterangan: [
+          "Diperuntukkan bagi Orang, perseorangan, baik warga negara Indonesia, warga negara asing, maupun badan hukum. Apabila Pendaftar adalah Instansi Penyelenggara Negara, maka pendaftaran Nama Domain mengikuti Ketetapan Menteri yang membidangi Komunikasi dan Informatika.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [{ items: ["Tidak Ada"] }],
+        biaya: {
+          registrasi: "Rp 220,000",
+          tahunan: "Rp 220,000",
+          transfer: "Rp 220,000",
+          restore: "Rp 880,000",
+        },
+      },
     },
     {
       extension: ".sch.id",
@@ -111,6 +195,32 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 50.000",
       period: "per tahun",
       example: "Contoh abcdefg.sch.id",
+      detail: {
+        title: "Domain .sch.id",
+        keterangan: ["DNS untuk sekolah.", "Harga belum termasuk PPN"],
+        dokumen: [
+          {
+            heading: "Untuk sekolah resmi (negeri atau swasta)",
+            items: [
+              "KTP/Paspor",
+              "Surat Keterangan Kepala Sekolah atau Kepala Lembaga.",
+            ],
+          },
+          {
+            heading: "Untuk Pendidikan non-formal yang diakui oleh SKPD",
+            items: [
+              "KTP/Paspor",
+              "SK Pendirian Lembaga dari Kementerian atau SKPD terkait.",
+            ],
+          },
+        ],
+        biaya: {
+          registrasi: "Rp 50,000",
+          tahunan: "Rp 50,000",
+          transfer: "Rp 50,000",
+          restore: "Rp 200,000",
+        },
+      },
     },
     {
       extension: ".ac.id",
@@ -118,6 +228,28 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 50.000",
       period: "per tahun",
       example: "Contoh abcdefg.ac.id",
+      detail: {
+        title: "Domain .ac.id",
+        keterangan: [
+          "Untuk akademik, universitas, perguruan tinggi, dan sejenisnya.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [
+          {
+            items: [
+              "KTP/Paspor",
+              "SK Pendirian Lembaga dari Kementerian/Lembaga yang berwenang sesuai Peraturan Perundangan",
+              "Surat Keterangan Rektor atau Pimpinan Lembaga",
+            ],
+          },
+        ],
+        biaya: {
+          registrasi: "Rp 50,000",
+          tahunan: "Rp 50,000",
+          transfer: "Rp 50,000",
+          restore: "Rp 200,000",
+        },
+      },
     },
     {
       extension: ".or.id",
@@ -125,6 +257,27 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 50.000",
       period: "per tahun",
       example: "Contoh abcdefg.or.id",
+      detail: {
+        title: "Domain .or.id",
+        keterangan: [
+          "DNS organisasi atau institusi lainya.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [
+          {
+            items: [
+              "KTP/Paspor",
+              "Akta Notaris atau Surat Keterangan dari organisasi yang bersangkutan",
+            ],
+          },
+        ],
+        biaya: {
+          registrasi: "Rp 50,000",
+          tahunan: "Rp 50,000",
+          transfer: "Rp 50,000",
+          restore: "Rp 2,000,000",
+        },
+      },
     },
     {
       extension: "Domain Internasional",
@@ -132,6 +285,15 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 200 rb an",
       period: "per tahun",
       example: "Contoh abcdefg.com",
+      detail: {
+        title: "Domain Internasional",
+        keterangan: [
+          "Domain: .com/ .net/ .org/ .info/ .biz/ .mobi/ .name/ .tel/ .us/.asia/ .com.co/ .in/ .it/ .ws/ .me/ .li/.co/.cc/ .tv",
+          "Waktu pendaftaran ± 3 hari ( Bila tidak ada masalah administrasi )",
+          "Untuk harga terkini bisa ditanyakan pada sales representatif kami",
+        ],
+        dokumen: [{ items: ["KTP/Paspor"] }],
+      },
     },
     {
       extension: ".my.id",
@@ -139,6 +301,20 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 35.000",
       period: "per tahun",
       example: "Contoh abcdefg.my.id",
+      detail: {
+        title: "Domain .my.id",
+        keterangan: [
+          "Diperuntukkan bagi Orang, perseorangan, baik warga negara Indonesia, warga negara asing, maupun badan hukum. Apabila Pendaftar adalah Instansi Penyelenggara Negara, maka pendaftaran Nama Domain mengikuti Ketetapan Menteri yang membidangi Komunikasi dan Informatika.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [{ items: ["Tidak Ada"] }],
+        biaya: {
+          registrasi: "Rp 35,000",
+          tahunan: "Rp 35,000",
+          transfer: "Rp 35,000",
+          restore: "Rp 140,000",
+        },
+      },
     },
     {
       extension: ".web.id",
@@ -146,6 +322,20 @@ export const DOMAIN_REGULER_DATA = {
       price: "Rp 50.000",
       period: "per tahun",
       example: "Contoh abcdefg.web.id",
+      detail: {
+        title: "Domain .web.id",
+        keterangan: [
+          "DNS untuk berbagai macam situs.",
+          "Harga belum termasuk PPN",
+        ],
+        dokumen: [{ items: ["Tidak Ada"] }],
+        biaya: {
+          registrasi: "Rp 50,000",
+          tahunan: "Rp 50,000",
+          transfer: "Rp 50,000",
+          restore: "Rp 200,000",
+        },
+      },
     },
   ] satisfies DomainPriceCard[],
 };
@@ -211,12 +401,14 @@ export const DOMAIN_PREMIUM_DATA = {
         price: "Rp 13.000.000",
         period: "1 tahun pertama",
         example: "Contoh abc.id",
+        infoTooltip: "Harga Belum Termasuk PPN",
       },
       {
         title: "Domain .id 4 Karakter",
         price: "Rp 1.800.000",
         period: "1 tahun pertama",
         example: "Contoh abcd.id",
+        infoTooltip: "Harga Belum Termasuk PPN",
       },
     ],
   },
